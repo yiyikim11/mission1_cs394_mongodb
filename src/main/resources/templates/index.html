@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoSQL App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(160deg, #f7f9ff 0%, #ecf4ff 45%, #f8fbf1 100%);
+      min-height: 100vh;
+    }
+    .hero-card {
+      border: 0;
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 2.5rem rgba(31, 57, 100, 0.12);
+    }
+    .stat-card {
+      border: 0;
+      border-radius: 1rem;
+      background: #ffffff;
+      box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" th:href="@{/}">School NoSQL App</a>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary btn-sm" th:href="@{/students/new}">New Student</a>
+      <a class="btn btn-outline-success btn-sm" th:href="@{/courses/new}">New Registration</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <section class="hero-card card p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-md-8">
+        <h1 class="display-6 fw-bold mb-3">Manage Students and Course Registrations</h1>
+        <p class="text-secondary mb-0">Track student details and registration records in one place with a clean MongoDB-backed dashboard.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" th:href="@{/students/new}">Add Student</a>
+          <a class="btn btn-success" th:href="@{/courses/new}">Add Registration</a>
+          <a class="btn btn-dark" th:href="@{/report}">Open Report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-3">
+    <div class="col-md-6">
+      <div class="stat-card p-4 h-100">
+        <p class="text-uppercase text-secondary fw-semibold mb-2">Total Students</p>
+        <p class="display-5 fw-bold mb-0" th:text="${studentCount}">0</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="stat-card p-4 h-100">
+        <p class="text-uppercase text-secondary fw-semibold mb-2">Total Registrations</p>
+        <p class="display-5 fw-bold mb-0" th:text="${registrationCount}">0</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
